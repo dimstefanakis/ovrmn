@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return <MembershipShell><article className={s.policy}>
     <p className={s.kicker}>Legal</p>
     <h1>Privacy.</h1>
-    <p className={s.updated}>Last updated November 27, 2026</p>
+    <p className={s.updated}>Last updated December 22, 2026</p>
 
     <h2>Who we are</h2>
     <p>OVRMN is the controller of your personal data; the company behind it is named in our <a href="/terms">Terms</a>. Contact us about privacy at <a href="mailto:support@ovrmn.com">support@ovrmn.com</a> or in your Messages conversation.</p>
@@ -39,6 +39,10 @@ export default function PrivacyPage() {
     <h2>Optional location sharing</h2>
     <p>If you choose nearby help, the app sends your location, capture time and accuracy to your OVRMN account so your coach can answer nearby questions. Background location updates and proactive nearby suggestions are separate choices. If enabled, background location can update while you use other apps. We keep a latest-location record rather than a location-history document; information about places discussed with your coach can also remain in your chat and coaching records.</p>
     <p>Use <strong>You → Nearby help → Stop sharing and delete latest location</strong> to stop app sharing and delete that record, or revoke permission in iOS Settings. After a Settings change, deletion from OVRMN depends on the app next contacting our server; interrupted deletions are retried. Sharing through Messages or Find My is controlled separately on your phone. We do not use location for advertising.</p>
+
+    <h2>Widgets and Live Activities</h2>
+    <p>If you use OVRMN on iPhone, the app tells us which features it supports. It can send Apple push tokens so we can deliver updates to that device. If you ask for a widget, your coach can use the description, reference images and records you make available to create and update it. Live Activity updates, including what they show, reach your iPhone through Apple&apos;s push notification service. When you tap a control, the app sends the action to OVRMN so it can update the widget or Live Activity, start an activity or send the message you chose. Information you put on a Home Screen or Lock Screen may be visible to someone looking at your device.</p>
+    <p>When we introduce widgets to you, we measure whether the feature proves useful. For a widget you request afterwards, the app can confirm its placement by sending the matching widget, version and size. Your other widget configurations stay on your phone. We keep the time we first confirm placement, the time of your first widget action and whether you use a control again at least a week later. We associate these measurements with your account.</p>
 
     <h2>Sample account for app review</h2>
     <p>The app offers a fictional sample account for exploring its screens without a Messages login. Each sign-in creates an independent temporary session with sample training content. Health imports, location coordinates and photo notes submitted in that session are discarded; they are not attached to a real client account or sent to a coach. If you try photo reading there, the app reads your photos on the device as usual and the session shows a labelled sample story instead of a real one. The session expires after 24 hours or a server restart, and disconnecting ends it immediately.</p>

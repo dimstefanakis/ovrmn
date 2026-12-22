@@ -5,10 +5,12 @@ import {
   BellRing,
   Camera,
   Dumbbell,
+  LayoutGrid,
   MessageCircle,
   ScanLine,
   Search,
   Smartphone,
+  Timer,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -47,11 +49,14 @@ import s from "../landing.module.css";
  *   Texts first   real lock screen recording, OVRMN notifications arrive;
  *                 on leaving, the lock screen lifts away (drawer curve)
  *   Workouts      the day's session, texted first          (brisk thread)
+ *   Live set      real recording: the set and its rest timer on the Lock Screen, a tap on
+ *                 Set done, then the same timer in the Dynamic Island
  *   Food          a plate photo → the numbers               (brisk thread)
  *   Form          real screenshot: the fix drawn on a frame
  *   Finds         real screenshot: menus that fit the goal
  *   Check-ins     the week, summed up unprompted            (brisk thread)
  *   Pages         an answer turned into a page to keep      (brisk thread)
+ *   Widgets       real recording: a widget OVRMN designed, tapped on the Home Screen
  *   Your app      real recording: Home Screen → the OVRMN app → its tabs
  *
  * Transitions: a short sideways slide (10%, drawer curve) with an opacity fade, no
@@ -65,6 +70,8 @@ const TIMING = {
   threadHold:  1100,   // hold a thread's final frame before advancing
   image:       3000,   // reading time for a screenshot scene
   lock:        5300,   // the lock screen recording (last notification lands ~4.6s)
+  live:        9430,   // the live set recording
+  widget:      6700,   // the widget recording
   app:         8000,   // the app recording (7.6s) plus a beat
   swipe:         40,   // px of horizontal travel that counts as a swipe on the phone
   scrollGap:     16,   // px left above the chips when a phrase brings the demo into view
@@ -79,11 +86,13 @@ type Scene = { key: string; chip: string; caption: string } & (
 const SCENES: Scene[] = [
   { key: "first", chip: "Texts first", caption: "OVRMN texts first. Nothing to remember.", kind: "video", src: "/pt/v2/lock.mp4", poster: "/pt/v2/lock-poster.webp", fallback: "/pt/v2/lock-anim.webp", ms: TIMING.lock },
   { key: "workouts", chip: "Workouts", caption: "Today’s session, built around your week.", kind: "thread", messages: REEL_SESSION },
+  { key: "live", chip: "Live set", caption: "Your set and rest timer, on the Lock Screen.", kind: "video", src: "/pt/v3/live-set.mp4", poster: "/pt/v3/live-set-poster.webp", fallback: "/pt/v3/live-set-anim.webp", ms: TIMING.live },
   { key: "food", chip: "Food", caption: "One photo. The numbers and the next step.", kind: "thread", messages: REEL_FOOD },
   { key: "form", chip: "Form", caption: "A frame from your set, with the fix drawn on.", kind: "image", src: "/pt/v2/real-form-feedback.webp", alt: "Real conversation: a dumbbell-row video frame and an edited illustration with arrows showing how to keep the shoulder facing the floor" },
   { key: "finds", chip: "Finds", caption: "Real menus and orders that fit your goal.", kind: "image", src: "/pt/v2/real-food-finds.webp", alt: "Real conversation: OVRMN recommends breakfast options from a real menu and shares the link" },
   { key: "check-ins", chip: "Check-ins", caption: "Your week, summed up before you ask.", kind: "thread", messages: REEL_RECAP },
   { key: "pages", chip: "Pages", caption: "Plans and lists you can keep.", kind: "thread", messages: REEL_PAGE },
+  { key: "widget", chip: "Widgets", caption: "A widget made for what you’re doing.", kind: "video", src: "/pt/v3/widget.mp4", poster: "/pt/v3/widget-poster.webp", fallback: "/pt/v3/widget-anim.webp", ms: TIMING.widget },
   { key: "app", chip: "Your app", caption: "Your own app, built from your texts.", kind: "video", src: "/pt/v2/app-open.mp4", poster: "/pt/v2/app-open-poster.webp", fallback: "/pt/v2/app-open-anim.webp", ms: TIMING.app },
 ];
 
@@ -93,6 +102,8 @@ const SENTENCE: (string | [string, string, LucideIcon])[] = [
   ["texts you first", "first", MessageCircle],
   " with ",
   ["your workout for today", "workouts", Dumbbell],
+  ", times ",
+  ["your rest on the Lock Screen", "live", Timer],
   ", reads ",
   ["a photo of your plate", "food", Camera],
   ", fixes ",
@@ -102,6 +113,8 @@ const SENTENCE: (string | [string, string, LucideIcon])[] = [
   ", sums up ",
   ["your week", "check-ins", BellRing],
   " and builds ",
+  ["your own widgets", "widget", LayoutGrid],
+  " and ",
   ["an app just for you", "app", Smartphone],
   ".",
 ];
