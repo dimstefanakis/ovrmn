@@ -3,10 +3,12 @@ import Image from "next/image";
 import localFont from "next/font/local";
 import {
   BellRing,
+  CalendarDays,
   Camera,
   Dumbbell,
   EyeOff,
   FileText,
+  HeartPulse,
   Languages,
   Mic,
   ScanLine,
@@ -18,6 +20,9 @@ import { FirstTextLink } from "./first-text-link";
 import { FeatureReel, FeatureSentence, ReelProvider } from "./sections/feature-reel";
 import { Week } from "./sections/week";
 import { AppReel } from "./sections/your-app";
+import { PhotoRing, PhotosText } from "./sections/photo-ring";
+import { WidgetStory } from "./sections/widget-story";
+import { StepsThread } from "./sections/your-day";
 import { Reveals, StickyCta } from "./sections/motion";
 import { Phone, ScreenImage } from "./sections/imessage";
 import s from "./landing.module.css";
@@ -105,6 +110,11 @@ const FEATURES = [
   { icon: Languages, title: "Your language", text: "Text in yours. OVRMN answers in it." },
 ];
 
+const SOURCES = [
+  { icon: HeartPulse, title: "Apple Health", text: "Workouts, sleep, steps and weight. You pick what OVRMN can read." },
+  { icon: CalendarDays, title: "Google Calendar", text: "OVRMN sees when you’re busy, not what for, and fits workouts around it." },
+];
+
 const TRUST = [
   { icon: ShieldCheck, title: "Never sold", text: "We don’t sell your data or use it for advertising." },
   { icon: EyeOff, title: "Forgotten on request", text: "Ask OVRMN to forget something and it’s no longer used." },
@@ -119,6 +129,7 @@ const STEPS = [
 
 const FAQ = [
   { q: "Do I need an iPhone?", a: "OVRMN lives in iMessage, so you’ll need an iPhone, iPad or Mac." },
+  { q: "Is there an iPhone app?", a: "Yes, and it’s optional. Coaching happens in Messages. The app adds widgets, live sets on your Lock Screen, Apple Health and photo reading. It’s on TestFlight for now, and your coach sends you the link." },
   { q: "Do I need a gym?", a: "No. OVRMN builds sessions for home, a hotel room or any gym, around the equipment you actually have." },
   { q: "How accurate are the food numbers?", a: "They’re estimates from your photo and what you tell OVRMN. Give a weight or show the label and OVRMN uses that instead." },
   { q: "Can I send voice notes and videos?", a: "Yes. Photos, videos and voice notes all work, alongside plain texts." },
@@ -206,6 +217,18 @@ export default function PersonalTrainerLanding({
           </ul>
         </section>
 
+        <section className={s.photos} aria-labelledby="photos-title" data-section="photos">
+          <PhotoRing>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/pt/v3/photos/photos-icon.webp" alt="" width={256} height={256} loading="lazy" decoding="async" />
+            <h2 id="photos-title">OVRMN gets to know your life in minutes.</h2>
+          </PhotoRing>
+          <div className={s.photosCopy} data-reveal>
+            <p>Say yes, and the iPhone app looks through the last year of your photos, or further back if you like, for how you eat, how you train and what your days look like. The photos stay on your phone. Only text notes go to your coach.</p>
+          </div>
+          <PhotosText />
+        </section>
+
         <section className={s.week} aria-labelledby="week-title">
           <div className={s.sectionHead} data-reveal>
             <p className={s.kicker}>A week with OVRMN</p>
@@ -215,23 +238,62 @@ export default function PersonalTrainerLanding({
           <Week />
         </section>
 
+        <section className={s.widget} aria-labelledby="widget-title" data-section="widget">
+          <div className={s.widgetInner}>
+            <div className={s.widgetCopy} data-reveal>
+              <p className={s.kicker}>Widgets</p>
+              <h2 id="widget-title">From a text to your Home Screen.</h2>
+              <p>
+                Ask for a widget, or say yes when OVRMN suggests one. It’s designed around what you’re doing. Want it different? Text that too.
+              </p>
+            </div>
+            <div className={s.widgetStage} data-reveal style={{ ["--i" as string]: 1 }}>
+              <WidgetStory />
+            </div>
+          </div>
+        </section>
+
         <section className={s.app} aria-labelledby="app-title" data-section="app">
           <div className={s.appInner}>
             <div className={s.appCopy} data-reveal>
               <p className={s.kicker}>Your app</p>
               <h2 id="app-title">An app built<br />just for you.</h2>
               <p>
-                OVRMN builds you your own app around your goal, filled in from your texts. Open it from the chat or keep it on your Home Screen.
+                OVRMN decides what goes in it from what you’re working on, fills it in from your texts and changes it when you ask. Open it from the chat or keep it on your Home Screen.
               </p>
               <ul className={s.appList}>
-                <li><strong>Food</strong>what you’ve eaten, against your targets</li>
-                <li><strong>Training</strong>this week’s sessions and your lifts</li>
-                <li><strong>Progress</strong>the trend, not one bad day</li>
+                <li><strong>Dimitris</strong>protein, and the last bench set by set</li>
+                <li><strong>Maya</strong>the days left until her half marathon</li>
+                <li><strong>Sofia</strong>a deadlift goal, and sessions that fit a nap</li>
               </ul>
             </div>
             <div className={s.appStage} data-reveal style={{ ["--i" as string]: 1 }}>
               <AppReel />
             </div>
+          </div>
+        </section>
+
+        <section className={s.day} aria-labelledby="day-title" data-section="your-day">
+          <div className={s.dayInner}>
+            <div className={s.dayCopy}>
+              <div data-reveal>
+                <p className={s.kicker}>Your day</p>
+                <h2 id="day-title">OVRMN already knows your day.</h2>
+                <p>Connect what you like and skip the rest. Then just ask.</p>
+              </div>
+              <ul className={s.sources}>
+                {SOURCES.map(({ icon: Icon, title, text }, i) => (
+                  <li key={title} data-reveal style={{ ["--i" as string]: i }}>
+                    <Icon aria-hidden="true" />
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <StepsThread />
           </div>
         </section>
 
